@@ -1,4 +1,5 @@
 using asp_net_api_key_demo.Extension;
+using asp_net_api_key_demo.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
