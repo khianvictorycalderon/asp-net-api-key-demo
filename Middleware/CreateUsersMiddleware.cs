@@ -25,7 +25,13 @@ public class CreateUsersMiddleware
         // Only applies to /api/users and with POST method only!
         if (path.StartsWithSegments("api/users") && HttpMethods.IsPost(method))
         {
-            
+            var apiKey = context.Request.Headers["ApiKey"].ToString();
+            if (string.IsNullOrEmpty(apiKey) || !ValidApiKeys.Contains(apiKey))
+            {
+                context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+                await context.Response.WriteAsJsonAsync(new { message = "Missing or invalid API Key!" });
+                return; // Stops the entire pipeline
+            }
         }
 
         await _next(context);
