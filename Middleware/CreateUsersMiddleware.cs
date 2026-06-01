@@ -8,4 +8,11 @@ public class CreateUsersMiddleware
     {
         _next = next;
     }
+
+    private readonly HashSet<string> ValidApiKeys = new()
+    {
+        "Ae5",
+        "Ys3",
+        "Xt1"
+    };
 }
