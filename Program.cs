@@ -12,6 +12,7 @@ var app = builder.Build();
 
 // Middlewares
 app.UseApiCors();
+app.UseMiddleware<CreateUsersMiddleware>();
 app.MapControllers();
 
 app.Run();
