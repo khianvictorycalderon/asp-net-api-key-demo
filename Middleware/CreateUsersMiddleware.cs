@@ -23,7 +23,7 @@ public class CreateUsersMiddleware
         var path = context.Request.Path;
 
         // Only applies to /api/users and with POST method only!
-        if (path.StartsWithSegments("api/users") && HttpMethods.IsPost(method))
+        if (path.StartsWithSegments("/api/users") && HttpMethods.IsPost(method))
         {
             var apiKey = context.Request.Headers["ApiKey"].ToString();
             if (string.IsNullOrEmpty(apiKey) || !ValidApiKeys.Contains(apiKey))
